@@ -1,0 +1,16 @@
+# AppleCat's core, which tools/pack.sh gets, and what is built.
+applecat.core/
+artifacts/
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
+
+# Never committed.
+.env
+*.key
+*.pem
