@@ -20,8 +20,9 @@ if [ "$(git -C applecat.core rev-parse HEAD 2>/dev/null)" != "$core" ]; then
     fi
     git -C applecat.core fetch --quiet --depth 1 origin "$core"
     git -C applecat.core checkout --quiet --detach FETCH_HEAD
-    git -C applecat.core submodule update --quiet --init --recursive --depth 1
 fi
+# Every time, for when it was stopped halfway before. It asks for nothing when all is there.
+git -C applecat.core submodule update --quiet --init --recursive --depth 1
 
 rm -rf artifacts
 dotnet run --project applecat.core/tools/AppleCat.Pack --configuration Release -- artifacts/packages scripts/*/*.js
