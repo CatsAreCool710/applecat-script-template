@@ -5,16 +5,22 @@ Scripts for [AppleCat](https://github.com/CatsAreCool710/applecat.windows), an a
 ## Starting
 
 1. Choose **Use this template** on GitHub, then **Create a new repository**. This makes a copy of your own.
-2. Rename `scripts/myscript.js`, and change its first lines: what it does, its version, your name, its license and its group. The name of the file is the name of the script, and has only small letters and digits.
-3. Change this page to say what your scripts do.
+2. Rename the folder `scripts/myscript` and the script in it, both to the same name. That is the name of the script, and has only small letters and digits. Change the first lines of the script: what it does, its version, your name, its license and its group.
+3. Change its `README.md` and `CHANGELOG.md` too. Every script that others get needs both.
+4. Change this page to say what your scripts do.
 
 ## Writing one
 
 [AppleCat's guide](https://github.com/CatsAreCool710/applecat.core/blob/dev/docs/scripting.md) has everything that a script can do. `/script new NAME` in AppleCat begins one, `/script edit NAME` opens it in the editor, and `/script reload NAME` loads it again after a change.
 
-To try the one from here, put it in the folder that `/script folder` opens, and type `/script load myscript`. Then `/greeting ann` greets ann.
+To try the one from here, copy `myscript.js` to the folder that `/script folder` names, and type `/script load myscript`, with the name that you gave it. Then `/greeting ann` greets ann.
 
-Pictures, sounds and other files of a script go in a folder beside it with the same name, such as `scripts/myscript`.
+Pictures, sounds and other files of a script go in a folder beside it with the same name, such as `scripts/myscript/myscript`.
+
+- **Variables** have the name of the script in front, such as `$myscript.greeted`, so that no two scripts have the same.
+- **Counts, times and units** come from `applecat.phrases`, `applecat.convert` and `applecat.unit`, which say them as AppleCat does. A script can't use another script.
+- **A key for a site** comes from `applecat.key`. `/greeting signin` would then ask for it. Never ask for a password.
+- **`@needs 0.1.0, API 2`** is the oldest AppleCat that it works with. The guide says what came with which number.
 
 ## Passing it on
 
@@ -29,7 +35,9 @@ A package is one file that ends in `.applecat`. Whoever opens it sees what the s
   git push origin v1.0.0
   ```
 
-Raise `@version` with every change, and say what is new with `// @change 1.1.0 What is new`.
+Raise `@version` with every change, and say what is new with `// @change 1.1.0 What is new` and in `CHANGELOG.md`.
+
+`tools/core.txt` names the commit of [AppleCat's core](https://github.com/CatsAreCool710/applecat.core) that makes the packages. Put a newer one there when you want something new from it.
 
 ## Sharing it with everyone
 

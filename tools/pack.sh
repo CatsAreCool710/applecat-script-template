@@ -1,13 +1,25 @@
 #!/bin/sh
 #
 # Makes a package of every script, in artifacts/packages. It needs git and the .NET 11 SDK, and gets
-# AppleCat's core the first time.
+# the version of AppleCat's core that tools/core.txt names.
 set -eu
 cd "$(dirname "$0")/.."
 
+core=$(cat tools/core.txt)
+
+# The same core every time, so that a version of yours always gives the same package.
 if [ ! -d applecat.core ]; then
-    git clone --quiet --depth 1 --recurse-submodules --shallow-submodules https://github.com/CatsAreCool710/applecat.core
+    git init --quiet applecat.core
+fi
+if [ "$(git -C applecat.core rev-parse HEAD 2>/dev/null)" != "$core" ]; then
+    if [ -n "$(git -C applecat.core status --porcelain)" ]; then
+        echo "applecat.core has changes of yours. Undo them, or put its commit in tools/core.txt." >&2
+        exit 1
+    fi
+    git -C applecat.core fetch --quiet --depth 1 https://github.com/CatsAreCool710/applecat.core "$core"
+    git -C applecat.core checkout --quiet --detach FETCH_HEAD
+    git -C applecat.core submodule update --quiet --init --recursive --depth 1
 fi
 
 rm -rf artifacts
-dotnet run --project applecat.core/tools/AppleCat.Pack --configuration Release -- artifacts/packages scripts/*.js
+dotnet run --project applecat.core/tools/AppleCat.Pack --configuration Release -- artifacts/packages scripts/*/*.js
