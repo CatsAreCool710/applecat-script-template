@@ -11,12 +11,14 @@ core=$(cat tools/core.txt)
 if [ ! -d applecat.core ]; then
     git init --quiet applecat.core
 fi
+# Its library is found from where the core comes from.
+git -C applecat.core remote get-url origin >/dev/null 2>&1 || git -C applecat.core remote add origin https://github.com/CatsAreCool710/applecat.core
 if [ "$(git -C applecat.core rev-parse HEAD 2>/dev/null)" != "$core" ]; then
     if [ -n "$(git -C applecat.core status --porcelain)" ]; then
         echo "applecat.core has changes of yours. Undo them, or put its commit in tools/core.txt." >&2
         exit 1
     fi
-    git -C applecat.core fetch --quiet --depth 1 https://github.com/CatsAreCool710/applecat.core "$core"
+    git -C applecat.core fetch --quiet --depth 1 origin "$core"
     git -C applecat.core checkout --quiet --detach FETCH_HEAD
     git -C applecat.core submodule update --quiet --init --recursive --depth 1
 fi
