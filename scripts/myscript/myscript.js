@@ -20,12 +20,13 @@ applecat.command("greeting", {
   about: "Greets someone in this conversation",
   async run(text, where) {
     const nick = text.trim();
-    if (!nick) return "Usage: /greeting NICK"; // A text says what went wrong.
-    // Only count what went out. In a server's window, there is nobody to greet.
-    if (await where.tell(words.value.replaceAll("NICK", () => nick)) && where.kind !== "server") {
-      greeted++;
-      showGreeted();
-    }
+    if (!nick || /\s/.test(nick)) return "Usage: /greeting NICK"; // A text says what went wrong.
+    // Elsewhere, such as in a server's window, only you would see it.
+    if (!["channel", "chat", "direct"].includes(where.kind)) return "There is nobody here to greet";
+    // Only count what went out. False says that the command couldn't be done.
+    if (!await where.tell(words.value.replaceAll("NICK", () => nick))) return false;
+    greeted++;
+    showGreeted();
   },
 });
 

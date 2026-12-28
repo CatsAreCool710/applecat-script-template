@@ -5,6 +5,16 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+for script in scripts/*/*.js; do
+    name=$(basename "$script" .js)
+    case "$(printf %s "$name" | tr '[:upper:]' '[:lower:]')" in
+        data | con | prn | aux | nul | com[0-9] | lpt[0-9] | [!a-z0-9]* | *[!a-z0-9_-]*)
+            echo "A script can't be called $name. README.md says which names it can have." >&2
+            exit 1
+            ;;
+    esac
+done
+
 core=$(cat tools/core.txt)
 
 # The same core every time, so that a version of yours always gives the same package.

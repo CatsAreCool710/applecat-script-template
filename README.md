@@ -5,7 +5,7 @@ Scripts for [AppleCat](https://github.com/CatsAreCool710/applecat.windows), an a
 ## Starting
 
 1. Choose **Use this template** on GitHub, then **Create a new repository**. This makes a copy of your own.
-2. Rename the folder `scripts/myscript` and the script in it, both to the same name. That is the name of the script, and has only small letters and digits. Change the first lines of the script: what it does, its version, your name, its license and its group.
+2. Rename the folder `scripts/myscript` and the script in it, both to the same name. That is the name of the script, and has only small letters and digits, at most 64 of them. Begin with a letter: with a digit first, its variables would have an x before it, such as `$x2cats.greeted`. It can't be `data`, or a name that Windows keeps for itself: `con`, `prn`, `aux`, `nul`, or `com` or `lpt` with a digit. Change the first lines of the script: what it does, its version, your name, its license and its group.
 3. Change its `README.md` and `CHANGELOG.md` too. Every script that others get needs both.
 4. Change this page to say what your scripts do.
 
