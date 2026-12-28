@@ -37,6 +37,8 @@ A package is one file that ends in `.applecat`. Whoever opens it sees what the s
 
 Raise `@version` with every change, and say what is new with `// @change 1.1.0 What is new` and in `CHANGELOG.md`.
 
+Keep the names of settings, variables and commands: people have them saved, and an update doesn't change that. Try an update over the version that people have, with settings changed there. [Changes that break things](https://github.com/CatsAreCool710/applecat-scripts/blob/dev/CONTRIBUTING.md#changes-that-break-things) has more.
+
 `tools/core.txt` names the commit of [AppleCat's core](https://github.com/CatsAreCool710/applecat.core) that makes the packages. Put a newer one there when you want something new from it.
 
 ## Sharing it with everyone
