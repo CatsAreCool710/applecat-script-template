@@ -3,6 +3,7 @@
 // @author Your Name
 // @license GPL-3.0-or-later
 // @group For fun
+// @apps gui cli
 // @needs 0.1.0, API 2
 // @change 1.0.0 The first version
 

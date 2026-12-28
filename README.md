@@ -20,6 +20,7 @@ Pictures, sounds and other files of a script go in a folder beside it with the s
 - **Variables** have the name of the script in front, such as `$myscript.greeted`, so that no two scripts have the same.
 - **Counts, times and units** come from `applecat.phrases`, `applecat.convert` and `applecat.unit`, which say them as AppleCat does. A script can't use another script.
 - **A key for a site** comes from `applecat.key`. `/greeting signin` would then ask for it. Never ask for a password.
+- **`@apps gui cli`** says that it works in the desktop version of AppleCat, `gui`, and in the one for terminals, `cli`. Leave one out when it makes no sense there.
 - **`@needs 0.1.0, API 2`** is the oldest AppleCat that it works with. The guide says what came with which number.
 
 ## Passing it on
