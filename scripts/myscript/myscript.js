@@ -4,8 +4,19 @@
 // @license GPL-3.0-or-later
 // @group For fun
 // @apps gui cli
-// @needs 0.1.0, API 2
+// @needs 0.1.0, API 10
 // @change 1.0.0 The first version
+
+// What /help script myscript tells, beside the commands, settings and variables, which it knows by itself.
+applecat.help(`
+Everyone in the channel sees the greeting.
+
+## /greeting
+- \`/greeting ann\`: greets ann here
+
+## words
+- \`/set myscript.words Good morning, NICK!\`: greets with other words
+`);
 
 // A setting. It is in AppleCat's settings, and /set changes it too.
 const words = applecat.setting("words", { about: "What /greeting says, with NICK for whom", default: "Hello, NICK!" });
