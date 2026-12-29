@@ -18,7 +18,7 @@ showGreeted();
 // A command. where is the conversation that it was typed in.
 applecat.command("greeting", {
   usage: "NICK",
-  about: "Greets someone in this conversation",
+  about: "Greets someone in this buffer",
   async run(text, where) {
     const nick = text.trim();
     if (!nick || /\s/.test(nick)) return "Usage: /greeting NICK"; // A text says what went wrong.

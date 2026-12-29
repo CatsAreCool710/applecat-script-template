@@ -4,7 +4,7 @@ Greets people with `/greeting ann`.
 
 ## Commands
 
-- `/greeting NICK`: greets someone in this conversation, where everyone sees it.
+- `/greeting NICK`: greets someone in this buffer, where everyone sees it.
 
 ## Settings
 
