@@ -14,3 +14,6 @@ Thumbs.db
 .env
 *.key
 *.pem
+
+# The script itself can have the name of a build folder.
+!/scripts/*/
