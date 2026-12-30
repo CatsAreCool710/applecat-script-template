@@ -5,7 +5,7 @@ Scripts for [AppleCat](https://github.com/CatsAreCool710/applecat.windows), an a
 ## Starting
 
 1. Choose **Use this template** on GitHub, then **Create a new repository**. This makes a copy of your own.
-2. Rename the folder `scripts/myscript` and the script in it, both to the same name. That is the name of the script, and has only small letters and digits, at most 64 of them. Begin with a letter: with a digit first, its variables would have an x before it, such as `$x2cats.greeted`. It can't be `data`, or a name that Windows keeps for itself: `con`, `prn`, `aux`, `nul`, or `com` or `lpt` with a digit. Change the first lines of the script: what it does, its version, your name, its license and its category (`@group`).
+2. Run `tools/rename.sh greeting` in a shell, with your own name in place of `greeting`. This renames the folder and file and changes the name in the help, settings and examples. Use up to 64 small letters and digits, beginning with a letter. It can't be `data`, or a name that Windows keeps for itself: `con`, `prn`, `aux`, `nul`, or `com` or `lpt` with a digit. Change the first lines of the script: what it does, its version, your name, its license and its category (`@group`).
 3. Change its `README.md` and `CHANGELOG.md` too. Every script that others get needs both.
 4. Change this page to say what your scripts do.
 
@@ -21,7 +21,7 @@ Pictures, sounds and other files of a script go in a folder beside it with the s
 - **Counts, times and units** come from `applecat.phrases`, `applecat.convert` and `applecat.unit`, which say them as AppleCat does. Many more functions are in [libraries](https://github.com/CatsAreCool710/applecat.core/blob/dev/docs/scripting.md#libraries), which come along with your script.
 - **A key for a site** comes from `applecat.key`. `/greeting signin` would then ask for it. Never ask for a password.
 - **`@apps gui cli`** says that it works in the desktop version of AppleCat, `gui`, and in the one for terminals, `cli`. Leave one out when it makes no sense there.
-- **`@needs 0.1.0, API 2`** is the oldest AppleCat that it works with. The guide says what came with which number.
+- **`@needs 0.1.0, API 10`** is the oldest AppleCat that it works with. The guide says what came with which number.
 
 ## Passing it on
 
