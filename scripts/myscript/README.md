@@ -8,7 +8,7 @@ Greets people with `/greeting ann`.
 
 ## Settings
 
-- **What /greeting says**, with NICK for whom.
+- **What /greeting says** (`myscript.words`), with NICK for whom.
 
 ## Variables
 
